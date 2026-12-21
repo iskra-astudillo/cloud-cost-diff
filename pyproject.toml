@@ -1,0 +1,9 @@
+[project]
+name = "cloud-cost-diff"
+version = "0.1.0"
+description = "Diff two cloud-cost CSVs and flag the services that grew."
+license = {text = "MIT"}
+requires-python = ">=3.8"
+
+[project.urls]
+Homepage = "https://cloudcostai.eliteaiempire.com/"
