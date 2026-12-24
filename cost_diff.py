@@ -21,4 +21,8 @@ def main(a):
     pct = float(a[a.index("--pct") + 1]) if "--pct" in a else 20.0
     for x in diff(load(open(a[0])), load(open(a[1])), pct): print("%-30s %10.2f -> %10.2f  %+9.2f %s%s" % (x["service"], x["old"], x["new"], x["delta"], "" if x["pct"] is None else "(%+.1f%%)" % x["pct"], "  FLAG" if x["flag"] else ""))
     return 0
-if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
+USAGE = "usage: python3 cost_diff.py OLD.csv NEW.csv [--pct 20]"
+if __name__ == "__main__":
+    if sys.argv[1:2] in (["-h"], ["--help"]): print(__doc__ + "\n\n" + USAGE); sys.exit(0)
+    if len(sys.argv) < 2: print(USAGE, file=sys.stderr); sys.exit(2)
+    sys.exit(main(sys.argv[1:]))
